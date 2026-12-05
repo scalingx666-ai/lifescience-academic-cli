@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "paper-search-cli"
+version = "0.1.0"
+description = "Agent-native CLI for academic and biomedical literature search, full text, citations, and export"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{name = "paper-cli contributors"}]
+keywords = ["literature", "pubmed", "arxiv", "openalex", "cli", "agent"]
+dependencies = []
+
+[project.optional-dependencies]
+pdf = ["pypdf>=4.0"]
+
+[project.scripts]
+paper = "paper_cli.cli:main"
+psearch = "paper_cli.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.setuptools.package-data]
+paper_cli = ["SKILL.md"]
