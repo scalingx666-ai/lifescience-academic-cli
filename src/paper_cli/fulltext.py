@@ -236,7 +236,7 @@ def pdf_to_sections(path: str) -> list[dict[str, Any]]:
     except ImportError as exc:
         raise config_error(
             "PDF text extraction needs the optional pypdf dependency",
-            hint="Install with `pip install 'paper-search-cli[pdf]'`, or use `paper pdf` to download and read it yourself.",
+            hint="Install with `pip install 'lifescience-academic-cli[pdf]'`, or use `paper pdf` to download and read it yourself.",
         ) from exc
     reader = PdfReader(path)
     sections = []

@@ -114,7 +114,7 @@ paper fulltext arXiv:1706.03762 --section "Model Architecture"
 **PDF fallback** needs the optional extra:
 
 ```bash
-pip install 'paper-search-cli[pdf]'
+pip install 'lifescience-academic-cli[pdf]'
 ```
 
 ## 5. Citations and references

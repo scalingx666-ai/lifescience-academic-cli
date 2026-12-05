@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Instructions for coding agents working on `paper-search-cli`.
+Instructions for coding agents working on `lifescience-academic-cli`.
 
 ## What this repo is
 

@@ -3,15 +3,19 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "paper-search-cli"
+name = "lifescience-academic-cli"
 version = "0.1.0"
-description = "Agent-native CLI for academic and biomedical literature search, full text, citations, and export"
+description = "Agent-native CLI for life science and academic literature search, full text, citations, and export"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
-authors = [{name = "paper-cli contributors"}]
-keywords = ["literature", "pubmed", "arxiv", "openalex", "cli", "agent"]
+authors = [{name = "lifescience-academic-cli contributors"}]
+keywords = ["life-science", "biomedical", "literature", "pubmed", "arxiv", "openalex", "cli", "agent"]
 dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/scalingx666-ai/lifescience-academic-cli"
+Repository = "https://github.com/scalingx666-ai/lifescience-academic-cli"
 
 [project.optional-dependencies]
 pdf = ["pypdf>=4.0"]

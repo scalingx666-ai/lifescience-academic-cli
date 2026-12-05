@@ -1,11 +1,11 @@
-# paper-cli 设计
+# lifescience-academic-cli 设计
 
 > 一个给 agent 用的学术/生物医学文献 CLI：一条命令检索十几个源，任意 DOI/PMID/PMCID/arXiv ID
 > 互转，读 OA 全文，走引文网络，核验引用，导出 BibTeX/RIS。默认 JSON，失败可机读，下一步可执行。
 
 - 命令：`paper`
-- 包：`paper-search-cli`
-- Python ≥ 3.10，**零运行时依赖**；`pypdf` 仅在 `fulltext --via pdf` 时需要（`pip install 'paper-search-cli[pdf]'`）。
+- 包：`lifescience-academic-cli`
+- Python ≥ 3.10，**零运行时依赖**；`pypdf` 仅在 `fulltext --via pdf` 时需要（`pip install 'lifescience-academic-cli[pdf]'`）。
 - 不做：绕过付费墙、Sci-Hub、批量爬取、PDF 全文索引、写入型操作。
 
 ---

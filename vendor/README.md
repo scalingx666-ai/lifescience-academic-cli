@@ -1,6 +1,6 @@
 # vendor/upstream
 
-这里只放**阅读参考**用的上游 clone，不参与构建、不被 `paper-search-cli` 导入，也不提交到本仓库（见根目录 `.gitignore`）。
+这里只放**阅读参考**用的上游 clone，不参与构建、不被 `lifescience-academic-cli` 导入，也不提交到本仓库（见根目录 `.gitignore`）。
 
 重新拉取：
 

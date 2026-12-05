@@ -1,9 +1,12 @@
-# paper-search-cli
+# lifescience-academic-cli
 
-> An agent-native CLI for academic and biomedical literature.
+> An agent-native CLI for life science and academic literature.
 
-一个给 **agent** 用的学术 / 生物医学文献 CLI。把「检索、取元数据、读全文、追引文、核验引用、导出」收敛成一套稳定的动词命令，默认输出机器可读 JSON，失败也返回可执行的下一步。
+一个给 **agent** 用的生命科学 / 学术文献 CLI。把「检索、取元数据、读全文、追引文、核验引用、导出」收敛成一套稳定的动词命令，默认输出机器可读 JSON，失败也返回可执行的下一步。
 
+> 改名说明：仓库与发行包为 `lifescience-academic-cli`；可执行命令仍是 `paper` / `psearch`，配置与缓存命名空间仍是 `paper-cli`，已有用法不需要改。
+
+- 发行包：`lifescience-academic-cli`
 - 命令：`paper`（别名 `psearch`）
 - Python ≥ 3.10，**零运行时依赖**
 - 默认源：PubMed、Europe PMC、arXiv、OpenAlex、Crossref
@@ -43,8 +46,8 @@
 ## 安装
 
 ```bash
-git clone https://github.com/scalingx666-ai/paper-search-cli.git
-cd paper-search-cli
+git clone https://github.com/scalingx666-ai/lifescience-academic-cli.git
+cd lifescience-academic-cli
 
 python3 -m venv .venv
 . .venv/bin/activate
@@ -55,7 +58,7 @@ paper --version
 也可以直接从 GitHub 安装：
 
 ```bash
-pip install "paper-search-cli @ git+https://github.com/scalingx666-ai/paper-search-cli.git"
+pip install "lifescience-academic-cli @ git+https://github.com/scalingx666-ai/lifescience-academic-cli.git"
 ```
 
 可选：需要从 PDF 抽全文时再装 `pypdf`（只有 `fulltext --via pdf` 用得到）：
@@ -1256,6 +1259,8 @@ $ PAPER_CLI_CACHE_DIR=/tmp/paper-cache paper cache clear
 ---
 
 ## 配置
+
+> 发行包改名不改变配置/缓存目录：仍是 `paper-cli`，避免已有配置和缓存失效。
 
 优先级：CLI flag > 环境变量 > `~/.config/paper-cli/config.json` > 默认值。
 
