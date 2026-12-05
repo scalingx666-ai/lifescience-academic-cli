@@ -101,6 +101,8 @@ when IDs conflict.
 - Fake-IP `198.18.0.0/15` breaks NCBI/EBI/CT.gov TLS. `PAPER_CLI_DOH=auto` resolves via
   AliDNS/Cloudflare DoH and patches only the target host. Do not remove this.
 - Europe PMC can be slow; `http.py` caps it at 8s / 0 retries for hot paths.
+- `paper health` must bypass cache and use bounded probes (≤10s, 0 retries); cached
+  responses would make a down source look healthy.
 - Crossref search must not send `select`; `reference-count` is invalid there.
 - Europe PMC full text path is `/{PMCID}/fullTextXML`, **without** a `/PMC/` segment.
 - OpenAlex `ids.pmcid` may lack the `PMC` prefix; normalize it.

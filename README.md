@@ -75,7 +75,7 @@ PYTHONPATH=src python3 -m paper_cli --help
 ## 五分钟上手
 
 ```bash
-# 1. 先看源通不通（并发探测，不阻塞）
+# 1. 先看源通不通（并发、绕过缓存；单源最多 10s、0 重试）
 paper health
 
 # 2. 联邦检索：默认 5 源，去重后按相关度排序
