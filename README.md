@@ -4,8 +4,6 @@
 
 一个给 **agent** 用的生命科学 / 学术文献 CLI。把「检索、取元数据、读全文、追引文、核验引用、导出」收敛成一套稳定的动词命令，默认输出机器可读 JSON，失败也返回可执行的下一步。
 
-> 改名说明：仓库与发行包为 `lifescience-academic-cli`；可执行命令仍是 `paper` / `psearch`，配置与缓存命名空间仍是 `paper-cli`，已有用法不需要改。
-
 - 发行包：`lifescience-academic-cli`
 - 命令：`paper`（别名 `psearch`）
 - Python ≥ 3.10，**零运行时依赖**
@@ -14,32 +12,18 @@
 
 ---
 
-## 为什么不是又一个 MCP
+## 设计取向
 
-读完 8 个上游仓库后，结论是：agent 不缺「工具」，缺的是**一个动作一条命令、输出稳定、失败可恢复**的入口。`paper` 因此：
+agent 不缺「工具」，缺的是**一个动作一条命令、输出稳定、失败可恢复**的入口。`paper` 因此：
 
-1. **一个动词一条命令**：`search` / `get` / `fulltext` / `citations` / `export`，不再暴露 46 个工具。
+1. **一个动词一条命令**：`search` / `get` / `fulltext` / `citations` / `export`，不再暴露几十个工具。
 2. **默认 JSON envelope**：`{"ok":true,"data":...,"meta":...}`；错误写 stderr，带 `type/hint/retryable`。
 3. **部分成功也是成功**：某个源挂了，结果照常返回，`meta.sources[]` 披露每个源的状态。
 4. **省 token**：搜索摘要默认截断；全文先 `--outline` 再 `--section`；`--fields` 投影；`meta.next` 直接给下一条命令。
 5. **零依赖**：纯标准库 `urllib` + `xml.etree` + `ThreadPoolExecutor`，降低 agent 环境安装失败率。
 6. **可复现**：`meta.query`、`meta.sources`、`meta.fetched_at`、`meta.cache` 可回溯。
 
-上游精读笔记（每个仓库可复用点与坑）在 [`docs/upstream-notes.md`](docs/upstream-notes.md)，完整设计在 [`DESIGN.md`](DESIGN.md)。
-
-### 从上游吸收了什么
-
-| 上游 | 吸收的能力 |
-|---|---|
-| `paper-search-mcp` | 统一 `Paper` 模型、源注册表与 `fast/fastest` 预设、OA 回退链（去掉 Sci-Hub）、arXiv 3 秒节流 |
-| `mcp-simple-pubmed` | E-utilities 最小实现、PMC 全文路径与 PMID 校验 |
-| `pubmed-mcp-server` | PubMed 完整过滤、iCite、MeSH、ID 互转的能力清单 |
-| `pubmed-search-mcp` | 每源 `search_status`、部分失败披露；不做它的 46 工具/持久工作区 |
-| `biomed-mcp` | typed 输出、ClinicalTrials v2 `fields` 投影、JATS→Markdown |
-| `ScienceClaw` | arXiv LaTeX 全文「先目录、再取节」的省 token 思路 |
-| `biomcp` | 顶层动词、`health` / `skill` / `cache`、`meta.next` 可执行提示 |
-| `nature-academic-search` | 保守去重（冲突 ID 不合并）、`verify` 字段核验、导出格式 |
-| `larksuite/cli` | `ok` envelope、stderr 错误、固定退出码、`schema` 自发现、`--dry-run` |
+完整设计在 [`DESIGN.md`](DESIGN.md)。
 
 ---
 
@@ -1260,8 +1244,6 @@ $ PAPER_CLI_CACHE_DIR=/tmp/paper-cache paper cache clear
 
 ## 配置
 
-> 发行包改名不改变配置/缓存目录：仍是 `paper-cli`，避免已有配置和缓存失效。
-
 优先级：CLI flag > 环境变量 > `~/.config/paper-cli/config.json` > 默认值。
 
 ```bash
@@ -1335,7 +1317,6 @@ src/paper_cli/
   formats.py      BibTeX/RIS/CSL-JSON/NBIB
   sources/        每个源一个适配器
 tests/            单元测试
-vendor/upstream/  8 个上游 clone + lark-cli（本地只读参考，不提交；见 vendor/README.md）
 ```
 
 ### 非目标（v1）
@@ -1350,4 +1331,4 @@ vendor/upstream/  8 个上游 clone + lark-cli（本地只读参考，不提交�
 
 ## License
 
-MIT。上游代码只作阅读参考，未复制进运行时。
+MIT。

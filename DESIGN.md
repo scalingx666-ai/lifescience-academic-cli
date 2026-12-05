@@ -374,6 +374,6 @@ paper trial get NCT04280705
 
 - 不做本地 PDF 全文索引/向量检索。
 - 不做 Zotero/EndNote 双向同步（只导出）。
-- 不做持久研究工作区/证据账本（`pubmed-search-mcp` 的 46 工具形态）。
+- 不做持久研究工作区/证据账本。
 - 不做写操作（笔记、收藏、订阅）。
 - 不做 Web UI/MCP server（CLI 可被 agent 直接调用；MCP 包装留给后续）。

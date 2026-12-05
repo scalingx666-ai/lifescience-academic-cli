@@ -12,7 +12,6 @@ Read first:
 
 - `README.md` — user-facing behavior
 - `DESIGN.md` — output contract, command surface, source matrix, non-goals
-- `docs/upstream-notes.md` — what was borrowed from the 8 upstream repos
 - `SKILL.md` — the agent playbook, shipped as package data
 
 ## Hard constraints
@@ -23,7 +22,6 @@ Read first:
 4. Keep exit codes stable: 1 internal, 2 validation, 3 not_found, 4 network,
    5 upstream, 6 rate_limit, 7 config, 8 unsupported.
 5. Only legal OA routes. No Sci-Hub, no paywall bypass, no bulk crawling.
-6. `vendor/upstream/` is read-only reference material; do not import or edit it.
 
 ## Layout
 
