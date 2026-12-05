@@ -53,7 +53,7 @@ class Config:
         from . import __version__
 
         suffix = f"; mailto:{self.polite_email}" if self.polite_email else ""
-        return f"paper-cli/{__version__} (+https://github.com/openags/paper-search-mcp{suffix})"
+        return f"paper-cli/{__version__} (+https://github.com/scalingx666-ai/paper-search-cli{suffix})"
 
     def masked(self) -> dict:
         def mask(value: str) -> str:

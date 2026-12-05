@@ -45,7 +45,24 @@ def lookup(term: str, limit: int, http: HttpClient, cfg: Config) -> list[dict]:
     return results[:limit]
 
 
+def _resolve_ui(ids: list[str], http: HttpClient, cfg: Config) -> list[str]:
+    """esummary wants numeric UIDs; descriptor UI like D003920 needs esearch first."""
+    numeric = [str(x) for x in ids if str(x).isdigit()]
+    uis = [str(x) for x in ids if not str(x).isdigit()]
+    if not uis:
+        return numeric
+    params = _base_params(cfg)
+    params.update({"db": "mesh", "term": " OR ".join(f"{ui}[UI]" for ui in uis),
+                   "retmode": "json", "retmax": len(uis)})
+    data = http.get_json(f"{BASE}/esearch.fcgi", params=params, source="pubmed")
+    found = [str(x) for x in (data.get("esearchresult", {}).get("idlist") or [])]
+    return numeric + found
+
+
 def summary(ids: list[str], http: HttpClient, cfg: Config) -> list[dict]:
+    ids = _resolve_ui(ids, http, cfg)
+    if not ids:
+        return []
     params = _base_params(cfg)
     params.update({"db": "mesh", "id": ",".join(ids), "retmode": "json"})
     data = http.get_json(f"{BASE}/esummary.fcgi", params=params, source="pubmed")

@@ -153,8 +153,27 @@ def parse_jats(xml_text: str | bytes) -> dict[str, Any]:
         if lic is not None:
             license_type = lic.attrib.get("license-type", "")
             license_text = _text(lic)
+            if not license_type:
+                for child in lic.iter():
+                    content_type = child.attrib.get("content-type", "")
+                    if content_type:
+                        license_type = content_type
+                        break
         if not license_text:
             license_text = _text(permissions.find("copyright-statement"))
+        if license_type:
+            aliases = {
+                "ccbylicense": "cc-by",
+                "ccbysalicense": "cc-by-sa",
+                "ccbynclicense": "cc-by-nc",
+                "ccbyncndlicense": "cc-by-nc-nd",
+            }
+            license_type = aliases.get(license_type.strip().lower(), license_type)
+        elif license_text:
+            import re as _re
+            match = _re.search(r"creativecommons\.org/licenses/([a-z0-9-]+)", license_text)
+            if match:
+                license_type = "cc-" + match.group(1).lower()
 
     return {
         "title": title,

@@ -1,6 +1,10 @@
+import io
 import json
+import sys
+from types import SimpleNamespace
 
 from paper_cli.cli import main
+from paper_cli.commands import _raw_ids
 
 
 def test_sources_command(capsys):
@@ -58,3 +62,8 @@ def test_get_rejects_unknown_with(capsys):
     assert code == 2
     err = json.loads(capsys.readouterr().err)
     assert err["error"]["type"] == "validation"
+
+
+def test_get_dash_reads_stdin_without_treating_dash_as_id(monkeypatch):
+    monkeypatch.setattr(sys, "stdin", io.StringIO("PMID:1\n"))
+    assert _raw_ids(SimpleNamespace(ids=["-"], ids_file=None)) == ["PMID:1"]

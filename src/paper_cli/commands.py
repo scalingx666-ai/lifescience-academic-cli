@@ -65,7 +65,10 @@ def _raw_ids(args) -> list[str]:
                 ids.extend(line.strip() for line in fh if line.strip() and not line.startswith("#"))
         except OSError as exc:
             raise validation(f"Cannot read --ids-file: {exc}", param="ids_file") from exc
-    if ids == ["-"] or (not ids and not sys.stdin.isatty()):
+    use_stdin = ids == ["-"] or (not ids and not ids_file and not sys.stdin.isatty())
+    if ids == ["-"]:
+        ids = []
+    if use_stdin:
         stdin = sys.stdin.read()
         ids.extend(line.strip() for line in stdin.splitlines() if line.strip() and not line.startswith("#"))
     seen = set()
@@ -696,7 +699,7 @@ def cmd_sources(args, cfg: Config, http: HttpClient) -> int:
 
 
 def _probe(name: str, http: HttpClient, cfg: Config) -> dict:
-    probe = {"cache_ttl": 0, "timeout": min(float(cfg.timeout), 10.0), "retries": 0}
+    probe = {"cache_ttl": 0, "timeout": min(float(cfg.timeout), 15.0), "retries": 0}
     checks = {
         "pubmed": lambda: http.get_json("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
                                         params={"db": "pubmed", "term": "CRISPR", "retmax": 1,

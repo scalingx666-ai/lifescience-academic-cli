@@ -198,7 +198,7 @@ paper trial get NCT04280705
 ### sources / health / schema
 
 - `paper sources`：每源 `name/capabilities/auth/rate_limit/coverage`。
-- `paper health`：并发探测每源，**绕过缓存**，单源最多 10s、0 重试；输出 `ok/degraded/down/skipped`、`latency_ms`、`detail`。
+- `paper health`：并发探测每源，**绕过缓存**，单源最多 15s、0 重试；输出 `ok/degraded/down/skipped`、`latency_ms`、`detail`。
 - `paper schema [path]`：从 argparse 树生成 JSON，包含 `name/description/args[]/subcommands[]`；`paper schema` 返回全树 + 输出/错误契约。
 
 ---
